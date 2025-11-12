@@ -1,0 +1,31 @@
+{
+  "name": "gmail-payment-reminder",
+  "version": "0.1.0",
+  "description": "Recordatorios de pago via Gmail leyendo Google Calendar público (ICS)",
+  "main": "src/index.js",
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "scripts": {
+    "start": "node src/index.js",
+    "dev": "nodemon src/index.js",
+    "clean": "node -e \"require('dotenv').config(); const fs = require('fs-extra'); const dbPath = process.env.DB_PATH || './reminders.sqlite'; fs.removeSync(dbPath); console.log('✅ Base de datos de recordatorios eliminada.'); fs.emptyDirSync('./outbox/invoices'); console.log('✅ Directorio de facturas limpiado.');\""
+  },
+  "dependencies": {
+    "dayjs": "^1.11.18",
+    "dotenv": "^16.0.3",
+    "fs-extra": "^11.2.0",
+    "node-cron": "^3.0.2",
+    "node-ical": "^0.15.3",
+    "nodemailer": "^6.9.14",
+    "pdfkit": "^0.13.0",
+    "sqlite": "^5.1.1",
+    "sqlite3": "^5.1.7"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.10"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "MIT"
+}

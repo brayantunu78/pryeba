@@ -1,0 +1,8 @@
+node_modules
+outbox
+.env
+venv
+.venv
+*.sqlite
+*.pyc
+__pycache__
